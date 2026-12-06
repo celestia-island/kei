@@ -1,5 +1,6 @@
 [site]
 title = "KEI"
+logo = "https://celestia.world/logos/kei.webp"
 description = "A Rust kernel for industrial edge gateways — Linux syscall ABI, ARM64 and RISC-V"
 
 cname = "kei.docs.celestia.world"

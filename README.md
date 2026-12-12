@@ -2,7 +2,7 @@
 
 <h1 align="center">KEI</h1>
 
-<p align="center"><strong>A Rust kernel for industrial edge gateways — Linux syscall ABI, ARM64 and RISC-V.</strong></p>
+<p align="center"><strong>Rust OS kernel for edge devices</strong></p>
 
 <div align="center">
 
@@ -57,22 +57,6 @@ flowchart TB
 The kernel carries no industrial protocol drivers. Modbus, S7comm and the rest
 live in gateway user space, above the syscall ABI.
 
-## Status
-
-KEI is a **research kernel**. No shipped Celestia service runs on it, and the kernel
-has no product consumer.
-
-- **Real-time support is planned, not present.** High-resolution timers and page
-  locking are recorded as outstanding work. The kernel is not an RTOS and does not
-  claim bounded latency.
-- **The driver contract has not been proven on kei yet.** `evernight-appliance`'s rig
-  runs one ABI suite against Linux (the recorded oracle) and against kei; only the
-  Linux oracle exists so far.
-
-The part with production consumers is the wire/manifest/codec bridge — the
-[hare](https://github.com/celestia-island/hare) library, which began here as
-`packages/kei/` and was split out.
-
 ## What's in this repo?
 
 | Component | Location | What it does |
@@ -99,6 +83,22 @@ cargo run --example host_demo  # Wire protocol demo
 See the [library guide](./docs/en/guides/kei-library.md) and
 [benchmark results](./docs/en/guides/wire-protocol-benchmarks.md) for details.
 
+## Status
+
+KEI is a **research kernel**. No shipped Celestia service runs on it, and the kernel
+has no product consumer.
+
+- **Real-time support is planned, not present.** High-resolution timers and page
+  locking are recorded as outstanding work. The kernel is not an RTOS and does not
+  claim bounded latency.
+- **The driver contract has not been proven on kei yet.** `evernight-appliance`'s rig
+  runs one ABI suite against Linux (the recorded oracle) and against kei; only the
+  Linux oracle exists so far.
+
+The part with production consumers is the wire/manifest/codec bridge — the
+[hare](https://github.com/celestia-island/hare) library, which began here as
+`packages/kei/` and was split out.
+
 ## Desktop rendering (aris)
 
 The aris-render desktop (Blitz HTML/CSS layout + Vello CPU rasterization →
@@ -110,8 +110,7 @@ variable:
 cp .env.example .env
 # Edit .env and set ARIS_REPO to your aris repo path, e.g.:
 #   ARIS_REPO=../aris        (sibling directory — the default)
-#   ARIS_REPO=/home/me/aris  (absolute POSIX path)
-#   ARIS_REPO=D:\source\aris (absolute Windows path)
+#   ARIS_REPO=../checkouts/aris   (absolute POSIX path — point it at your own checkout)
 ```
 
 Build commands follow a two-level convention (`just build <object>`):

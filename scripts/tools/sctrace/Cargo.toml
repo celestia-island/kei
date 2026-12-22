@@ -15,5 +15,5 @@ path = "src/lib.rs"
 
 clap = { version = "^4", features = ["derive"] }
 nix = { version = "^0.27", features = ["process"] }
-nom = "7"
+nom = "^7"
 regex = "^1"

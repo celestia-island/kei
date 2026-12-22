@@ -11,7 +11,7 @@ edition.workspace = true
 
 [dependencies]
 
-int-to-c-enum-derive = { path = "derive", optional = true, version = "0.1.0"}
+int-to-c-enum-derive = { path = "derive", optional = true, version = "^0.1"}
 [features]
 default = ["derive"]
 derive = ["int-to-c-enum-derive"]

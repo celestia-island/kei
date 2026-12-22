@@ -41,19 +41,19 @@ zerocopy.workspace = true
 [target.x86_64-unknown-none.dependencies]
 x86_64.workspace = true
 x86 = "^0.52"
-acpi = "^5.2" # This upstream often bump minor versions with API changes
+acpi = "^5" # This upstream often bump minor versions with API changes
 multiboot2 = "^0.28"
-iced-x86 = { version = "1", default-features = false, features = [
+iced-x86 = { version = "^1", default-features = false, features = [
     "no_std",
     "decoder",
     "gas",
 ], optional = true }
 tdx-guest = { version = "^0.4", optional = true }
-unwinding = { version = "=0.2.8", default-features = false, features = ["fde-gnu-eh-frame-hdr", "hide-trace", "panic", "personality", "unwinder"] }
+unwinding = { version = "^0.2", default-features = false, features = ["fde-gnu-eh-frame-hdr", "hide-trace", "panic", "personality", "unwinder"] }
 
 [target.aarch64-unknown-none.dependencies]
 fdt = { version = "^0.1", features = ["pretty-printing"] }
-unwinding = { version = "=0.2.8", default-features = false, features = ["fde-static", "hide-trace", "panic", "personality", "unwinder"] }
+unwinding = { version = "^0.2", default-features = false, features = ["fde-static", "hide-trace", "panic", "personality", "unwinder"] }
 tock-registers = "^0.10"
 arm-gic = "^0.9"
 
@@ -61,7 +61,7 @@ arm-gic = "^0.9"
 riscv = { version = "^0.16", features = ["s-mode"] }
 sbi-rt = "^0.0"
 fdt = { version = "^0.1", features = ["pretty-printing"] }
-unwinding = { version = "=0.2.8", default-features = false, features = ["fde-static", "hide-trace", "panic", "personality", "unwinder"] }
+unwinding = { version = "^0.2", default-features = false, features = ["fde-static", "hide-trace", "panic", "personality", "unwinder"] }
 
 [target.loongarch64-unknown-none-softfloat.dependencies]
 loongArch64 = "^0.2"

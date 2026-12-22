@@ -19,10 +19,10 @@ path = "src/driver.rs"
 
 analysis = { path = "analysis" }
 
-rustc_tools_util = "0.3.0"
+rustc_tools_util = "^0.3"
 [build-dependencies]
 
-rustc_tools_util = "0.3.0"
+rustc_tools_util = "^0.3"
 [package.metadata.rust-analyzer]
 # This package uses #[feature(rustc_private)]
 rustc_private = true

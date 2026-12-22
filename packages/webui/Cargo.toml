@@ -23,7 +23,7 @@ tairitsu-web = { git = "https://github.com/celestia-island/tairitsu.git", branch
     "wit-bindings",
 ], default-features = false }
 
-anyhow = "1"
+anyhow = "^1"
 
 [package.metadata.tairitsu]
 app-name = "kei webui"
